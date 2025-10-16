@@ -1,0 +1,189 @@
+package com.controller;
+import java.util.*;
+import java.sql.*;
+import com.model.*;
+import com.service.Service;
+public class Controller {
+	public static void main(String args[]) {
+		Scanner sc=new Scanner(System.in);
+		Service service =new Service();
+		
+		while(true) {
+			System.out.println("Welcome to MINI QUIZ");
+			System.out.println("1. Add Question with appropriate options");
+			System.out.println("2. Delete Question ");
+			System.out.println("3. View All Questions");
+			System.out.println("4. Update Options");
+			System.out.println("5. View All Answers");
+			System.out.println("6. Add Player ");
+			System.out.println("7. View All Players");
+			System.out.println("8. Delete Player");
+			System.out.println("9. Update Score by name");
+			System.out.println("10. Display Score by PlayerName");
+			System.out.println("11. Start a Quiz");
+			
+			System.out.println("Enter your choice");
+			int choice=sc.nextInt();
+			sc.nextLine();
+			
+			if(choice==16)
+				break;
+			
+			switch(choice) {
+			case 1: System.out.println("Enter Question");
+			String ques=sc.nextLine();
+			System.out.println("Enter Option A");
+			String op_A=sc.nextLine();
+			System.out.println("Enter Option B");
+			String op_B=sc.nextLine();
+			System.out.println("Enter Option C");
+			String op_C=sc.nextLine();
+			System.out.println("Enter Option D");
+			String op_D=sc.nextLine();
+			System.out.println("Enter Correct Option");
+			String correct=sc.nextLine();
+			
+			Question q = new Question(ques,op_A,op_B,op_C,op_D,correct);
+			try {
+			service.addQuestion(q);
+			}
+			catch(SQLException s) {
+				s.printStackTrace();
+			}
+			break;
+			
+			case 2: System.out.println("Enter Id to delete question");
+			int id=sc.nextInt();
+			sc.nextLine();
+				service.deleteQuestion(id);
+			
+			System.out.println("Question Deleted Successfully");
+			break;
+			
+			case 3: System.out.println("List all Questions");
+			List<Question>list=service.viewAll();
+			for(Question x:list) {
+				System.out.println(x);
+			}
+			
+			break;
+			
+			case 4: System.out.println("Enter QuesID to update options");
+			int qId=sc.nextInt();
+			sc.nextLine();
+			
+			System.out.println("Enter Option A to update");
+			String a=sc.nextLine();
+			System.out.println("Enter Option B to update");
+			String b=sc.nextLine();
+			System.out.println("Enter Option C to update");
+			String c=sc.nextLine();
+			System.out.println("Enter Option D to update");
+			String d=sc.nextLine();
+			System.out.println("Enter Correct Answer ");
+			String corr=sc.nextLine();
+			
+			Question q2=new Question(qId,a,b,c,d,corr);
+			service.updateOption(q2);
+			break;
+			
+			case 5: System.out.println("List of All answers");
+			List<String>list1=service.viewAns();
+			for(String x:list1) {
+				System.out.println(x);
+			}
+			
+			break;
+			
+			case 6: System.out.println("Enter player name");
+			String name=sc.nextLine();
+			System.out.println("Enter Player Score");
+			int score=sc.nextInt();
+			sc.nextLine();
+			
+			User u=new User(name,score);
+			service.addPlayer(u);
+			
+			break;
+			
+			case 7: System.out.println("Displaying all Players ");
+			    List<User>list1=service.viewPlayer();
+			    	for(User x:list1) {
+						System.out.println(x);
+			    	}
+					
+			break;
+			
+			case 8: System.out.println("Enter name of player to delete");
+			String name1=sc.nextLine();
+			service.deletePlayer(name1);
+			
+			break;
+			
+			case 9: System.out.println("Enter name to update score");
+			String name2=sc.nextLine();
+			System.out.println("Enter new Score of the player");
+			int score2=sc.nextInt();
+			sc.nextLine();
+			User u2=new User(name2,score2);
+			service.updateScore(u2);
+			
+			break;
+			
+			case 10: System.out.println("Enter player name to view score");
+            String playerName = sc.nextLine();
+            int totalScore = service.getScoreByPlayerName(playerName);
+            System.out.println("Score of " + playerName + ": " + totalScore);
+            
+            break;
+            
+			case 11: List<String> correctPlayers = service.getCorrectAnswerPlayers();
+            System.out.println("Players who gave correct answers:");
+            for (String p : correctPlayers) System.out.println(p);
+            
+            break;
+            
+			case 12: List<String> wrongPlayers = service.getWrongAnswerPlayers();
+            System.out.println("Players who gave wrong answers:");
+            for (String p : wrongPlayers) System.out.println(p);
+            
+            break;
+            
+			case 13: List<String> top3 = service.getTop3Players();
+            System.out.println("Top 3 Players:");
+            for (String t : top3) System.out.println(t);
+            
+            break;
+            
+			case 14: System.out.println("Enter your name to start quiz");
+            String quizPlayer = sc.nextLine();
+            service.startQuiz(quizPlayer);
+            
+            break;
+            
+			default:  System.out.println("Invalid choice. Try again.");
+
+			}
+			
+		
+			
+			
+			
+			     
+			     
+			     
+			      case 5:
+                        List<Question> questions = service.getAllQuestions();
+                        for (Question q : questions) System.out.println(q);
+                        break;
+			     
+			     
+			     
+			     
+		    
+			}
+			
+		}
+	}
+
+	

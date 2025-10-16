@@ -1,0 +1,153 @@
+package com.dao;
+import java.util.*;
+import java.sql.*;
+import com.model.*;
+public class QuestionDao {
+	private String URL="jdbc:mysql://localhost:3306/project";
+	private String user="root";
+	private String password="pari@12345";
+	
+	public Connection getConnection() throws SQLException{
+		return DriverManager.getConnection(URL,user,password);
+	}
+	
+	public void addQuestion(Question q) throws SQLException{
+		Connection con=getConnection();
+		String sql="INSERT INTO QUESTION(question,A,B,C,D,correctAns)values(?,?,?,?,?,?)";
+		PreparedStatement pst = con.prepareStatement(sql);
+		
+		pst.setString(1, q.getQuestion());
+		pst.setString(2, q.getOptionA());
+		pst.setString(3, q.getOptionB());
+		pst.setString(4, q.getOptionC());
+		pst.setString(5, q.getOptionD());
+		pst.setString(6, q.getCorrectAns());
+		
+		pst.executeUpdate();
+	}
+	public void deleteQuestion(int quesId) throws SQLException {
+	Connection con=getConnection();
+	String sql="DELETE FROM QUESTION WHERE quesId=?";
+	PreparedStatement pst=con.prepareStatement(sql);
+	pst.setInt(1, quesId);
+	pst.executeUpdate();
+	}
+	
+	public List<Question> viewAll() throws SQLException{
+		List<Question>list=new ArrayList();
+		Connection con=getConnection();
+		Statement st=con.createStatement();
+		
+		String sql="SELECT QUESID,QUESTION,A,B,C,D FROM QUESTION";
+		ResultSet rs=st.executeQuery(sql);
+		while(rs.next()) {
+			int quesId=rs.getInt(1);
+			String ques=rs.getString(2);
+			String op_A=rs.getString(3);
+			String op_B=rs.getString(4);
+			String op_C=rs.getString(5);
+			String op_D=rs.getString(6);
+			
+			
+			Question q1=new Question(ques,quesId,op_A,op_B,op_C,op_D);
+			list.add(q1);
+		}
+		return list;
+	}
+	
+	public void updateOption(Question q2)throws SQLException{
+		Connection con=getConnection();
+		String sql="UPDATE QUESTION SET A=?,B=?,C=?,D=?,CORRECTANS=? WHERE QUESID=?";
+		PreparedStatement pst=con.prepareStatement(sql);
+		
+		pst.setString(1, q2.getOptionA());
+		pst.setString(2, q2.getOptionB());
+		pst.setString(3, q2.getOptionC());
+		pst.setString(4, q2.getOptionD());
+		pst.setString(5, q2.getCorrectAns());
+		pst.setInt(6, q2.getQuesId());
+	
+		
+		pst.executeUpdate();
+		
+	}
+	
+	public List<String> viewAns() throws SQLException {
+		Connection con=getConnection();
+		Statement st=con.createStatement();
+		List<String>list1=new ArrayList();
+		ResultSet rs=st.executeQuery("SELECT CORRECTANS FROM QUESTION");
+		while(rs.next()) {
+		
+		list1.add(rs.getString(1));
+		}
+		return list1 ;
+		
+		
+	}
+		
+		
+		
+		
+	}
+
+
+package com.dao;
+import java.util.*;
+import java.sql.*;
+import com.model.*;
+public class UserDao {
+	private String URL="jdbc:mysql://localhost:3306/project";
+	private String user="root";
+	private String password="pari@12345";
+	
+	public Connection getConnection() throws SQLException{
+		return DriverManager.getConnection(URL,user,password);
+	}
+	public void addPlayer(User u)throws SQLException{
+		Connection con=getConnection();
+		String sql="INSERT INTO USER(NAME,SCORE) values(?,?)";
+		PreparedStatement pst=con.prepareStatement(sql);
+		pst.setString(1,u.getName());
+		pst.setInt(2, u.getScore());
+		
+		pst.executeUpdate();
+	}
+	
+	public List<User> viewPlayer() throws SQLException{
+		List<User>list=new ArrayList();
+		Connection con=getConnection();
+		Statement st=con.createStatement();
+		ResultSet rs=st.executeQuery("SELECT * FROM USER");
+		while(rs.next()) {
+			int id=rs.getInt(1);
+			String name=rs.getString(2);
+			int score=rs.getInt(3);
+			
+			User u1=new User(id,name,score);
+			list.add(u1);
+		}
+		return list;	
+	}
+	
+	public void deletePlayer(String name) throws SQLException{
+		Connection con=getConnection();
+		String sql="DELETE FROM USER WHERE NAME=?";
+		PreparedStatement pst=con.prepareStatement(sql);
+		
+		pst.setString(1,name);
+		pst.executeUpdate();
+	}
+	public void updateScore(User u2) throws SQLException{
+		Connection con=getConnection();
+		
+		String sql="UPDATE USER SET SCORE=? WHERE NAME=?";
+		PreparedStatement pst=con.prepareStatement(sql);
+		
+		pst.setInt(1, u2.getScore());
+		pst.setString(2,u2.getName());
+		pst.executeUpdate();
+		
+	}
+
+}
